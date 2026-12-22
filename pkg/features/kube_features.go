@@ -51,14 +51,6 @@ const (
 	// for kubelet signers where CN=system:node:$nodeName.
 	AllowInsecureKubeletCertificateSigningRequests featuregate.Feature = "AllowInsecureKubeletCertificateSigningRequests"
 
-	// owner: @adrianmoisey
-	// kep: https://kep.k8s.io/5707
-	//
-	// When enabled, kube-proxy will program iptables/nftables/ipvs rules for Service.spec.externalIPs.
-	// When disabled, kube-proxy will not program rules for externalIPs, effectively disabling this
-	// deprecated feature.
-	AllowServiceExternalIPs featuregate.Feature = "AllowServiceExternalIPs"
-
 	// owner: @gavinkflam
 	// kep: https://kep.k8s.io/5936
 	//
@@ -1350,10 +1342,6 @@ var defaultVersionedKubernetesFeatureGates = map[featuregate.Feature]featuregate
 		{Version: version.MustParse("1.31"), Default: false, PreRelease: featuregate.Deprecated},
 	},
 
-	AllowServiceExternalIPs: {
-		{Version: version.MustParse("1.0"), Default: true, PreRelease: featuregate.GA},
-	},
-
 	AtomicWriteVolumeUserFields: {
 		{Version: version.MustParse("1.37"), Default: false, PreRelease: featuregate.Alpha},
 		{Version: version.MustParse("1.38"), Default: true, PreRelease: featuregate.Beta},
@@ -2527,8 +2515,6 @@ var defaultKubernetesFeatureGateDependencies = map[featuregate.Feature][]feature
 	AllowDNSOnlyNodeCSR: {},
 
 	AllowInsecureKubeletCertificateSigningRequests: {},
-
-	AllowServiceExternalIPs: {},
 
 	AtomicWriteVolumeUserFields: {},
 
