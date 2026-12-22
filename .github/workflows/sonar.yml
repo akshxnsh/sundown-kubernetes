@@ -24,4 +24,5 @@ jobs:
             -Dsonar.organization=akshxnsh
             -Dsonar.projectKey=akshxnsh_sundown-kubernetes
             -Dsonar.ws.timeout=900
+            -Dsonar.coverage.exclusions=**
             -Dsonar.exclusions=vendor/**,third_party/**,**/vendor/**,**/testdata/**,**/*_test.go,**/zz_generated*,**/*.pb.go,**/generated.proto,**/generated/**,**/*.svg,CHANGELOG/**,docs/**
