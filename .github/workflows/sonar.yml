@@ -1,0 +1,27 @@
+name: SonarQube
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+jobs:
+  sonarqube:
+    name: SonarQube Cloud
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v7
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_SCANNER_JAVA_OPTS: -Xmx10g
+        with:
+          args: >
+            -Dsonar.organization=akshxnsh
+            -Dsonar.projectKey=akshxnsh_sundown-kubernetes
+            -Dsonar.ws.timeout=900
+            -Dsonar.exclusions=vendor/**,third_party/**,**/vendor/**,**/testdata/**,**/*_test.go,**/zz_generated*,**/*.pb.go,**/generated.proto,**/generated/**,**/*.svg,CHANGELOG/**,docs/**
