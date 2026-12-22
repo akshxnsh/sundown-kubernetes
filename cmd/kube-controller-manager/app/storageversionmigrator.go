@@ -36,8 +36,7 @@ func newStorageVersionMigratorControllerDescriptor() *ControllerDescriptor {
 }
 
 func newSVMController(ctx context.Context, controllerContext ControllerContext, controllerName string) (Controller, error) {
-	if !utilfeature.DefaultFeatureGate.Enabled(features.StorageVersionMigrator) ||
-		!clientgofeaturegate.FeatureGates().Enabled(clientgofeaturegate.InformerResourceVersion) {
+	if !utilfeature.DefaultFeatureGate.Enabled(features.StorageVersionMigrator) {
 		return nil, nil
 	}
 

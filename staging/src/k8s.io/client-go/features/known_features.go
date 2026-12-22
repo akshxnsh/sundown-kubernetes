@@ -107,11 +107,6 @@ const (
 	// Allow InOrderInformer to process incoming events in batches to expedite the process rate.
 	InOrderInformersBatchProcess Feature = "InOrderInformersBatchProcess"
 
-	// owner: @enj, @michaelasp
-	// alpha: v1.30
-	// GA: v1.35
-	InformerResourceVersion Feature = "InformerResourceVersion"
-
 	// owner: @yongruilin
 	// kep: https://kep.k8s.io/5958
 	// alpha: v1.38
@@ -176,10 +171,6 @@ var defaultVersionedKubernetesFeatureGates = map[Feature]VersionedSpecs{
 	},
 	InOrderInformersBatchProcess: {
 		{Version: version.MustParse("1.35"), Default: true, PreRelease: Beta},
-	},
-	InformerResourceVersion: {
-		{Version: version.MustParse("1.30"), Default: false, PreRelease: Alpha},
-		{Version: version.MustParse("1.35"), Default: true, PreRelease: GA},
 	},
 	ManagedFieldsOptOutClient: {
 		{Version: version.MustParse("1.38"), Default: false, PreRelease: Alpha},
