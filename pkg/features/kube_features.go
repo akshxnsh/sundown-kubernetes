@@ -716,11 +716,6 @@ const (
 	// Enable POD resources API to return resources allocated by Dynamic Resource Allocation
 	KubeletPodResourcesDynamicResources featuregate.Feature = "KubeletPodResourcesDynamicResources"
 
-	// owner: @moshe010
-	//
-	// Enable POD resources API with Get method
-	KubeletPodResourcesGet featuregate.Feature = "KubeletPodResourcesGet"
-
 	// owner: @ffromani
 	//
 	// issue: https://github.com/kubernetes/kubernetes/issues/119423
@@ -1825,12 +1820,6 @@ var defaultVersionedKubernetesFeatureGates = map[featuregate.Feature]featuregate
 		{Version: version.MustParse("1.36"), Default: true, PreRelease: featuregate.GA, LockToDefault: true}, // remove in 1.37
 	},
 
-	KubeletPodResourcesGet: {
-		{Version: version.MustParse("1.27"), Default: false, PreRelease: featuregate.Alpha},
-		{Version: version.MustParse("1.34"), Default: true, PreRelease: featuregate.Beta},
-		{Version: version.MustParse("1.36"), Default: true, PreRelease: featuregate.GA, LockToDefault: true}, // remove in 1.37
-	},
-
 	KubeletPodResourcesListUseActivePods: {
 		{Version: version.MustParse("1.0"), Default: false, PreRelease: featuregate.GA},
 		{Version: version.MustParse("1.34"), Default: true, PreRelease: featuregate.Deprecated}, // lock to default in 1.38, remove in 1.39
@@ -2718,8 +2707,6 @@ var defaultKubernetesFeatureGateDependencies = map[featuregate.Feature][]feature
 	KubeletPSI: {},
 
 	KubeletPodResourcesDynamicResources: {},
-
-	KubeletPodResourcesGet: {},
 
 	KubeletPodResourcesListUseActivePods: {},
 
